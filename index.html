@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clericha's Beach Date Simulator™</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    text-align: center; 
+    margin-top: 50px; 
+    background: linear-gradient(to bottom, #87ceeb, #fff8dc); 
+  }
+  button { 
+    font-size: 22px; 
+    padding: 12px 24px; 
+    margin: 10px; 
+    cursor: pointer; 
+    transition: all 0.2s; 
+    border-radius: 8px; 
+    border: none; 
+  }
+  #yes { font-size: 24px; background-color: #ff7f50; color: white; }
+  #no { background-color: #1e90ff; color: white; }
+  h1 { color: #333; }
+</style>
+</head>
+<body>
+<h1>Clericha's Beach Date Simulator™</h1>
+<p>Hey… want to go on a beach date with me this weekend? 🌊☀️</p>
+<button id="no">No</button>
+<button id="yes">Yes</button>
+
+<script>
+let yesBtn = document.getElementById('yes');
+let noBtn = document.getElementById('no');
+
+let noOptions = [
+  "Are you sure? 🏖️",
+  "Maybe think again? 🌴",
+  "Still no? 🐚",
+  "I promise there’ll be ice cream 🍦",
+  "Come on… sand and sun await! ☀️"
+];
+let noIndex = 0;
+
+noBtn.onclick = () => {
+    noBtn.textContent = noOptions[noIndex % noOptions.length];
+    noIndex++;
+    yesBtn.style.fontSize = (24 + noIndex * 5) + "px"; // Yes button grows
+};
+
+yesBtn.onclick = () => {
+    document.body.innerHTML = `
+        <h1>Yessss! 🎉</h1>
+        <p>Thanks for saying yes 😎</p>
+        <img src="https://i.imgur.com/8Km9tLL.png" alt="Funny Meme" width="300">
+        <p>Can’t wait for our beach adventure this weekend! 🏖️🌊</p>
+    `;
+};
+</script>
+</body>
+</html>
